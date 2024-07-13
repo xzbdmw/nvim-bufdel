@@ -57,9 +57,9 @@ local function delete_buffer(buf, force)
   switch_buffer(windows, next_buf)
   -- force deletion of terminal buffers
   if force or vim.fn.getbufvar(buf, '&buftype') == 'terminal' then
-    vim.cmd(string.format('bd! %d', buf))
+    vim.cmd(string.format('bw! %d', buf))
   else
-    vim.cmd(string.format('silent! confirm bd %d', buf))
+    vim.cmd(string.format('silent! confirm bw %d', buf))
   end
   -- revert buffer switches if deletion was cancelled
   if vim.fn.buflisted(buf) == 1 then
